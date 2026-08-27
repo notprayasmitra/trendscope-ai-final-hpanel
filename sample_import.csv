@@ -1,0 +1,2 @@
+platform,post_id,username,display_name,followers,profile_location,text,url,published_at,language,location,likes,comments,shares,reposts,quotes,views,score
+instagram,example-1,example_account,Example Account,12000,Delhi,"Great e-waste recycling initiative in Delhi",https://example.com/post/1,2026-08-18T10:00:00+05:30,en,Delhi,560,34,80,0,0,12000,0

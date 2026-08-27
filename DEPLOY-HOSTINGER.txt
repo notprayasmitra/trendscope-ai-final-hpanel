@@ -1,0 +1,79 @@
+TrendScope AI v2.0 — FINAL hPanel Deployment
+============================================
+
+A. UPLOAD
+1) hPanel → Websites → your site → File Manager.
+2) Open public_html.
+3) Upload the TrendScope final ZIP and extract it directly in public_html.
+4) hPanel → Databases → Management → create an empty MySQL/MariaDB database.
+5) Visit your domain and complete the installer.
+6) Create the admin login.
+
+B. REQUIRED PHP EXTENSIONS
+PHP 8.1+; PDO MySQL; cURL; mbstring; OpenSSL; SimpleXML.
+The installer displays a server check.
+
+C. CONNECT APIS
+Login → API Connectors & Settings.
+
+YouTube:
+- Paste YouTube Data API v3 key.
+- Save → Test connection.
+
+X:
+- Paste X API v2 Bearer Token.
+- Save → Test connection.
+- Search volume/fields depend on current X plan/credits.
+
+Instagram:
+- Meta App with the required approved Instagram public-content/hashtag access.
+- Enter Graph API version (default v26.0), Instagram Professional Account ID and approved access token.
+- Save → Test Instagram.
+
+Facebook:
+- Enter Meta/Facebook access token.
+- Add one Facebook Page ID or username per line.
+- For Pages you do not manage, your Meta app may need Page Public Content Access.
+- Save → Test Facebook.
+
+Reddit:
+- Use only registered/approved Reddit Data API credentials.
+- Enter Client ID, Client Secret and descriptive User-Agent.
+- Save → Test Reddit.
+
+RSS:
+- Add one RSS/Atom feed URL per line.
+
+D. TEST WITHOUT ANY API
+New Search → keyword → select Demo dataset → Search & Analyze.
+
+E. SCHEDULED MONITORING
+hPanel → Cron Jobs → PHP cron job → target:
+/path/to/public_html/cron_collect.php
+Use a schedule consistent with API limits/credits (for example hourly or daily).
+
+F. SECURITY
+- Use HTTPS.
+- Keep config.php private and never share its app_key.
+- API secrets are encrypted in the settings table using the installation app_key.
+- Use only public or otherwise authorized data.
+- Do not attempt to bypass private accounts, platform permissions, rate limits or App Review.
+
+G. FACEBOOK LIMITATION
+The connector does not claim universal Facebook full-text search. It monitors configured Pages that your token is permitted to read, then filters their posts by the selected keyword.
+
+H. INSTAGRAM LIMITATION
+The connector uses Meta's approved hashtag/public-content path, not unrestricted full-text search of all Instagram captions/accounts.
+
+IMPORTANT DATABASE NOTE (v2.0.1)
+--------------------------------
+TrendScope now creates application-specific tables using the prefix `trendscope_`
+(for example `trendscope_users`, `trendscope_posts`, `trendscope_accounts`).
+This prevents collisions with generic tables such as `users` that may already exist
+in a database used by another website/application.
+
+If an earlier installation attempt failed with:
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'name' in 'INSERT INTO'
+then upload this v2.0.1 package and run the installer again. The old unrelated
+`users` table does not need to be deleted. For best isolation, a dedicated empty
+MySQL database is still recommended.
