@@ -118,11 +118,11 @@ class Collector {
    $hid=$lookup['data'][0]['id']??'';if(!$hid)continue;
    foreach(['recent_media','top_media'] as $edge){
     $fields='id,caption,comments_count,like_count,media_type,permalink,timestamp,username';
-    try{$j=http_json($base.'/'.rawurlencode($hid).'/'.$edge.'?user_id='.urlencode($uid).'&fields='.urlencode($fields).'&limit=50&access_token='.urlencode($token));}
+    try{$j=http_json($base.'/'.rawurlencode($hid).'/'.$edge.'?user_id='.urlencode($uid).'&fields='.urlencode($fields).'&limit=10&access_token='.urlencode($token));}
     catch(Throwable $e){
      // Some approved access scopes do not expose username. Retry with conservative fields.
      $fields='id,caption,comments_count,like_count,media_type,permalink,timestamp';
-     $j=http_json($base.'/'.rawurlencode($hid).'/'.$edge.'?user_id='.urlencode($uid).'&fields='.urlencode($fields).'&limit=50&access_token='.urlencode($token));
+     $j=http_json($base.'/'.rawurlencode($hid).'/'.$edge.'?user_id='.urlencode($uid).'&fields='.urlencode($fields).'&limit=10&access_token='.urlencode($token));
     }
     foreach($j['data']??[] as $m){
      $id=(string)($m['id']??'');if($id===''||isset($seen[$id]))continue;$seen[$id]=1;
